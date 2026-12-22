@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Kufer</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header>
+  <span class="brand">Kufer</span>
+  <span><button type="button" data-lang="en" lang="en">English</button> <button type="button" data-lang="pl" lang="pl">Polski</button></span>
+</header>
+<main>
+  <h1 data-t="title"></h1>
+  <ol class="steps"><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li></ol>
+  <p data-t="offline"></p>
+  <p class="note warn" data-t="warning"></p>
+  <noscript><p class="note bad">This page needs JavaScript. Ta strona wymaga JavaScriptu.</p></noscript>
+
+  <section>
+    <h2 data-t="choose"></h2>
+    <div class="drop">
+      <button type="button" class="primary" id="pick-file" data-t="chooseFile"></button>
+      <button type="button" id="pick-folder" data-t="chooseFolder"></button>
+      <span data-t="drop"></span>
+      <input type="file" id="file" multiple hidden>
+      <input type="file" id="folder" webkitdirectory multiple hidden>
+    </div>
+    <p id="found"></p>
+  </section>
+
+  <section id="code-step" hidden>
+    <h2 data-t="code"></h2>
+    <label for="group" data-t="which"></label>
+    <select id="group"></select>
+    <label for="code" id="code-label"></label>
+    <input id="code" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="code-hint code-message">
+    <p id="code-hint" class="hint"></p>
+    <label class="check"><input type="checkbox" id="hide"> <span data-t="hide"></span></label>
+    <div id="code-message" role="alert" hidden></div>
+    <button type="button" class="primary" id="unlock" data-t="open"></button>
+  </section>
+
+  <div id="status" role="status" hidden><p id="status-text"></p><progress id="progress" max="1" hidden></progress></div>
+  <div id="message" role="alert" hidden></div>
+
+  <section id="documents-step" hidden>
+    <h2 data-t="documents"></h2>
+    <label for="view" data-t="version"></label>
+    <select id="view"></select>
+    <div id="documents"></div>
+  </section>
+
+  <section id="problems" hidden>
+    <h2 data-t="problems"></h2>
+    <ul id="problem-list"></ul>
+  </section>
+
+  <p><button type="button" id="again" data-t="again"></button></p>
+
+  <details>
+    <summary data-t="licences"></summary>
+    <pre lang="en">{{NOTICES}}</pre>
+  </details>
+</main>
+<script>{{SCRIPT}}</script>
+</body>
+</html>
